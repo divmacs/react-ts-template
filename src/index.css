@@ -1,4 +1,4 @@
-:root {
+:root, dialog {
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -31,7 +31,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root, dialog {
     --text: #9ca3af;
     --text-h: #f3f4f6;
     --bg: #16171d;
@@ -54,14 +54,17 @@
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
-  text-align: center;
+  /* text-align: center; */
   border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
 }
-
+dialog{
+  --bg: #c084fc;
+  --text: #16171d;
+}
 body {
   margin: 0;
 }
@@ -108,4 +111,61 @@ code {
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
+}
+.list{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+ol li, dialog{
+  border: 2px solid rgba(170, 59, 255, 0.5);;
+  border-radius: 10px;
+  padding: 10px;
+  margin-top: 5px;
+  max-width:760px; 
+}
+li :hover{
+  cursor: pointer;
+}
+.search{
+  padding: 10px;
+  border-radius: 5px;
+  border-style: none;
+  margin: 5px;
+  display:inline-block;
+}
+.header{
+  display: flex;
+  flex-direction: row;
+  justify-content:space-between;
+  text-decoration: none;
+}
+h3{
+  text-align: center;
+}
+dialog{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+dialog label{
+  font-weight: 600;
+}
+.dialog-close{
+  position: absolute;
+  top:10px;
+  right: 40px;
+  background-color: transparent;
+  border: 1px solid black;
+  border-radius: 5px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  color: inherit;
+
 }
